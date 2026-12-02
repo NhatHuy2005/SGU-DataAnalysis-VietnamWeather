@@ -1,33 +1,36 @@
-# Phân Tích Dữ Liệu Khí Tượng Lịch Sử, Phân Vùng Khí Hậu Và Dự Báo Nhiệt Độ Tại Việt Nam
+# Phân tích thời tiết Việt Nam
 
-Đồ án môn học **Phân tích dữ liệu** – Xây dựng, so sánh và giải thích một pipeline phân tích dữ liệu đa phương pháp có khả năng tái lập.
+Đồ án môn Phân tích dữ liệu về khám phá thời tiết, phân cụm đặc trưng khí tượng và dự báo nhiệt độ.
 
-## Thành viên nhóm
-| STT | Họ và tên | MSSV | Vai trò chính |
-| :--- | :--- | :--- | :--- |
-| 1 | Trịnh Minh Hậu | 3123410102 | EDA, Tiền xử lý & Trực quan hóa khí tượng |
-| 2 | Nguyễn Trần Nhật Huy | 3123410126 | Phân cụm đặc trưng khí hậu vùng miền |
-| 3 | Bùi Huy Khải | 3123410145 | Mô hình chuỗi thời gian & Dự báo nhiệt độ |
+## Dữ liệu
 
----
+Tệp đầu vào `data/raw/weather.csv` là bộ **Vietnam Weather Data** trên [Kaggle](https://www.kaggle.com/datasets/vanviethieuanh/vietnam-weather-data). Tệp gồm **181.960 dòng, 10 cột và 40 nhãn địa danh**, trong giai đoạn **2009-01-01 đến 2021-06-18**. Mỗi địa danh có 4.549 quan sát. Dữ liệu không có ngày 29/02 trong các năm nhuận.
 
-## 1. Tổng quan đề tài & Câu hỏi nghiên cứu
-Đề tài tập trung giải quyết 3 bài toán chính từ dữ liệu khí tượng lịch sử Việt Nam:
-1. **Phân tích khám phá (EDA):** Khảo sát quy luật biến thiên nhiệt độ, lượng mưa, độ ẩm, gió theo mùa và đối chiếu sự khác biệt giữa 3 miền Bắc – Trung – Nam.
-2. **Phân cụm vi khí hậu (Clustering):** Phân nhóm các tỉnh/thành phố thành các vùng vi khí hậu đặc trưng bằng **K-Means** và **Hierarchical Clustering**, đánh giá qua *Elbow* và *Silhouette Score*.
-3. **Dự báo nhiệt độ ngày tiếp theo (Forecasting):** Xây dựng mô hình dự báo nhiệt độ trung bình ngày $(t+1)$, đối chiếu **Baseline** (*Naive Forecast*, *Moving Average 7 ngày*) với **Ridge Regression**, **Random Forest** và **XGBoost Regressor** qua các độ đo `MAE`, `RMSE`, $R^2$.
+Các cột gốc: `province`, `max`, `min`, `wind`, `wind_d`, `rain`, `humidi`, `cloud`, `pressure`, `date`. Bộ dữ liệu không có cột nhiệt độ trung bình hoặc miền địa lý. Phân tích tạo nhiệt độ trung bình ước tính từ `(max + min) / 2`; nhãn ba miền trong ứng dụng được nhóm dự án gán theo tên địa danh.
 
----
+## Chạy web app Next.js
 
-## 2. Thông tin bộ dữ liệu
-* **Nguồn:** Daily Weather Data for Vietnamese Provinces (Kaggle).
-* **Quy mô tệp `df_weather.csv`:** 181,960 dòng quan sát × 10 thuộc tính (40 tỉnh/thành phố, giai đoạn 2009–2021).
-* **Các trường dữ liệu chính:** `province`, `date`, `max`, `min`, `wind`, `wind_d`, `rain`, `humidi`, `cloud`, `pressure`.
+Cài Node.js, mở Terminal tại thư mục dự án rồi chạy:
 
----
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
 
-## 3. Hướng dẫn cài đặt & Tái lập kết quả
-1. **Clone repository:**
-   ```bash
-   git clone [https://github.com/NhatHuy2005/SGU-DataAnalysis-VietnamWeather.git]
-   cd vietnam-weather-analysis-forecasting
+Mở `http://localhost:3000`. Web app có bộ lọc miền/địa danh/ngày; EDA; so sánh địa danh; K-Means; đánh giá dự báo bằng Naive, trung bình trượt 7 ngày, ARIMA(1,0,0), Ridge; dự báo minh họa; tải CSV đã lọc. API đọc trực tiếp `data/raw/weather.csv`.
+
+
+## Cấu trúc dự án
+
+- `data/raw/weather.csv`: dữ liệu đầu vào
+- `app/page.tsx`: giao diện React
+- `app/api/weather/route.ts`: API cung cấp dữ liệu CSV
+- `app/globals.css`: giao diện responsive
+- `src/analysis.py`: nạp dữ liệu, phân cụm và đánh giá dự báo
+- `notebooks/`: các bước EDA, phân cụm và dự báo
+- `docs/`: từ điển dữ liệu và nhật ký sử dụng AI
+- `results/`: biểu đồ và kết quả thực nghiệm
+
+## Phương pháp
+
+Phân cụm dùng K-Means và phân cụm phân cấp trên các biến khí tượng đã chuẩn hóa. Dự báo dùng cách chia theo thời gian 80/20 riêng từng địa danh. Khi tạo chuỗi, ngày 29/02 bị thiếu được giữ là khoảng trống, không nội suy. Xem [từ điển dữ liệu](docs/data_dictionary.md) để biết rõ biến gốc và biến dẫn xuất.

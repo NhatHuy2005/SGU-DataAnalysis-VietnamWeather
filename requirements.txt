@@ -1,22 +1,6 @@
-# Xử lý dữ liệu & tính toán khoa học
-numpy==1.26.4
-pandas==2.2.2
-scipy==1.13.1
-
-# Trực quan hóa dữ liệu (EDA & Biểu đồ kết quả)
-matplotlib==3.9.0
-seaborn==0.13.2
-
-# Học máy & Phân cụm (K-Means, Hierarchical, Ridge, Random Forest, XGBoost)
-scikit-learn==1.5.0
-xgboost==2.0.3
-
-# Phân tích chuỗi thời gian & thống kê (nếu dùng ARIMA/ETS/kiểm định)
-statsmodels==0.14.2
-
-# Môi trường chạy Notebook
-jupyter==1.0.0
-ipykernel==6.29.4
-
-# Giao diện ứng dụng demo 
-streamlit==1.35.0
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
+matplotlib>=3.8
+jupyter>=1.0
+ipykernel>=6.29

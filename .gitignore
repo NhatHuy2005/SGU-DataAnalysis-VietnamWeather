@@ -43,3 +43,8 @@ Desktop.ini
 # ==========================================
 *.log
 .env
+.env.local
+node_modules/
+.next/
+out/
+npm-debug.log*
