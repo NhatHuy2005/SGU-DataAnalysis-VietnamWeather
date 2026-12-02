@@ -1,4 +1,4 @@
-"""Reusable analysis helpers for the original Vietnam weather dataset."""
+
 from __future__ import annotations
 
 from pathlib import Path
