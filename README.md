@@ -17,7 +17,7 @@ npm.cmd install
 npm.cmd run dev
 ```
 
-Mở `http://localhost:3000`. Web app có bộ lọc miền/địa danh/ngày; EDA; so sánh địa danh; K-Means; đánh giá dự báo bằng Naive, trung bình trượt 7 ngày, ARIMA(1,0,0), Ridge; dự báo minh họa; tải CSV đã lọc. API đọc trực tiếp `data/raw/weather.csv`.
+Mở `http://localhost:3000`. Web app có bộ lọc miền/địa danh/ngày kèm nút đặt lại mặc định; EDA; so sánh địa danh; K-Means (chọn số cụm `k` và tải CSV cụm); đánh giá dự báo bằng Naive, trung bình trượt 7 ngày, ARIMA(1,0,0), Ridge (chuẩn hóa Z-score + `sin/cos` tháng, chọn tỷ lệ chia và `alpha`, hiển thị MAE/RMSE/R²); thẻ **Tái lập** xuất hồ sơ JSON/CSV; tải CSV đã lọc. API đọc trực tiếp `data/raw/weather.csv`.
 
 
 ## Cấu trúc dự án
